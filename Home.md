@@ -1,0 +1,87 @@
+Welcome to the functiontemplates wiki!
+
+Function Templates provides you with 2 constructs to organize you code in a modular and functional format.
+
+1. Function Group: This is the basic construct. It is also used to drive the more advanced and highly useful functiontemplates construct. Function Group in it's simplest form is a list of functions executed serially within a series of decorator functions. Much like shown in the diagram below.
+
+<diagram for functiongroup coming soon>
+
+* Create
+Testfg = functiongroup()
+* Add functions
+Testfg.add(<function>, *args, **kwargs, template=<functiontemplate or functiongroup>)
+* Add decorators
+Testfg.addecorator(<function>, *args, **kwargs)
+* Execute
+Testfg.run(**<keyword arguments passed to functiongroup>)
+* Use as decorator
+@Testfg
+Testfg(<decoratedfunction>, **kwargs)
+
+2. Function Template: This is a contruct derived from functiongroup. It is basically a functiongroup which has 3 functiongroups acting as central functions, i.e., prefunctions, centraltasks, postfunctions. The Executionof function template happens as mentioned in below diagram
+
+<diagram for functiongroup coming soon>
+
+* Create
+Testft = functiontemplate()
+* Add functions
+Testft.prefunctions.add(<function>, *args, **kwargs, template=<functiontemplate or functiongroup>)
+Testft.tasks.add(<function>, *args, **kwargs, template=<functiontemplate or functiongroup>)
+Testft.postfunctions.add(<function>, *args, **kwargs, template=<functiontemplate or functiongroup>)
+* Add decorators
+Testft.addecorator(<function>, *args, **kwargs)
+Testft.prefunctions.addecorator(<function>, *args, **kwargs)
+Testft.tasks.addecorator(<function>, *args, **kwargs)
+Testft.postfunctions.addecorator(<function>, *args, **kwargs)
+* Execute
+Testft.run(**<keyword arguments passed to functiongroup>)
+* Use as decorator
+@Testft
+Testft(<decoratedfunction>, **kwargs)
+
+***
+1. How to ignore exception?
+Default ignoreexception is False
+* Testft.tasks.add(<function>, *args, **kwargs, template=<functiontemplate or functiongroup>, ignoreexception=True)
+Each function will produce this output. 'hadexception' present in output only if exception is seen.
+ {'endtime’: <epoch timestamp float>,
+            'h_end’: <human readable timestamp>,
+            'h_start': <human readable timestamp>,
+            'hadexception': [{'exception’: <exception object>,
+              'ignoreexception’: <True/False>,
+              'msg’: <exception msg>,
+              'traceback’:<traceback>}],
+            'name’: <functionname>,
+            'output’: <exception msg>,
+            'run_id’: <random run id of the exceition>,
+            'starttime': <epoch timestamp float>,
+            'timetaken’: <float delta time in seconds>}
+
+2. How to run function if condition is true?
+Testft.tasks.add(<function>, *args, **kwargs, condition=“getresult.data.<key1”)
+Testft.tasks.add(<function>, *args, **kwargs, condition=<function that return true/false>)
+Testft.tasks.add(<function>, *args, **kwargs, condition=<function that return true/false>, condition_args=[],condition_kwargs={})
+
+3. How to execute exceptionhandler on exception?
+Testft.tasks.add(<function>, *args, **kwargs, exceptionhandler=<function>)
+Testft.tasks.add(<function>, *args, **kwargs, exceptionhandler=<function>, exception_args=[“getresult.exception”],exception_kwargs={})
+
+4. Pass variable to function at runtime?
+Testft.tasks.add(<function>, “getresult.data.<key1>”,key2 = “getresult.data.<key2>” ,template=<functiontemplate or functiongroup>, ignoreexception=True)
+Testft.run(<key1>=<value1>, <key2>=<value2>)
+
+5. How to access/pass output of one function to other?
+deco_template= ft.functiontemplate2()
+deco_template.prefunctions.add(testfunction1, "getresult.data.x")
+
+#### Gets the output of testfunction1 added in prefunctions and passes it as 1st input to testfunction3 ####
+deco_template.postfunctions.add(testfunction3, "getresult.001-prefunctions.output[0].output")
+
+#### Gets the output of testfunction3 added in postfunctions and passes it as 1st input to testfunction4 ####
+deco_template.postfunctions.add(testfunction4, "getresult.003-postfunctions.output[0].output")
+
+#### Gets the output of testfunction4 added in postfunctions and passes it as 1st input to testfunction5 ####
+deco_template.postfunctions.add(testfunction5, "getresult.003-postfunctions.output[1].output")
+
+
+
