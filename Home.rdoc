@@ -8,14 +8,19 @@ Function Templates provides you with 2 constructs to organize you code in a modu
 
 * Create
 Testfg = functiongroup()
+
 * Add functions
 Testfg.add(<function>, *args, **kwargs, template=<functiontemplate or functiongroup>)
+
 * Add decorators
 Testfg.addecorator(<function>, *args, **kwargs)
+
 * Execute
 Testfg.run(**<keyword arguments passed to functiongroup>)
+
 * Use as decorator
 @Testfg
+
 Testfg(<decoratedfunction>, **kwargs)
 
 2. Function Template: This is a contruct derived from functiongroup. It is basically a functiongroup which has 3 functiongroups acting as central functions, i.e., prefunctions, centraltasks, postfunctions. The Executionof function template happens as mentioned in below diagram
@@ -39,7 +44,7 @@ Testft.run(**<keyword arguments passed to functiongroup>)
 @Testft
 Testft(<decoratedfunction>, **kwargs)
 
-***
+
 1. How to ignore exception?
 Default ignoreexception is False
 * Testft.tasks.add(<function>, *args, **kwargs, template=<functiontemplate or functiongroup>, ignoreexception=True)
