@@ -7,7 +7,7 @@ It allows  you to define and change sequence of function execution.
 # 1. Function Group:
 This is the basic construct. It is also used to derive the more advanced and highly useful functiontemplates construct. Function Group in it's simplest form is a list of functions executed serially within a series of decorator functions. Much like shown in the diagram below.
 
-<diagram for functiongroup coming soon>
+[[images/functiongroups.png]]
 
 * Create
 ```
@@ -34,7 +34,7 @@ Testfg(<decoratedfunction>, **kwargs)
 # 2. Function Template:
 This is a contruct derived from functiongroup. It is basically a functiongroup which has 3 functiongroups acting as central functions, i.e., prefunctions, centraltasks, postfunctions. The Executionof function template happens as mentioned in below diagram
 
-<diagram for functiongroup coming soon>
+[[images/functiontemplate.png]]
 
 * Create
 ```
