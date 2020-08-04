@@ -1,11 +1,11 @@
 Welcome to the functiontemplates wiki!
 
 Function Templates provides you with 2 constructs to organize you code in a modular and functional format.
-It can be directly used for use cases where you have run different functions in a sequence.
+It can be directly used for use cases where you have to run different functions in a sequence.
 It allows  you to define and change sequence of function execution.
 
 # 1. Function Group:
-This is the basic construct. It is also used to drive the more advanced and highly useful functiontemplates construct. Function Group in it's simplest form is a list of functions executed serially within a series of decorator functions. Much like shown in the diagram below.
+This is the basic construct. It is also used to derive the more advanced and highly useful functiontemplates construct. Function Group in it's simplest form is a list of functions executed serially within a series of decorator functions. Much like shown in the diagram below.
 
 <diagram for functiongroup coming soon>
 
