@@ -95,6 +95,7 @@ Testft.tasks.add(<function>, *args, **kwargs, exceptionhandler=<function>)
 Testft.tasks.add(<function>, *args, **kwargs, exceptionhandler=<function>, exception_args=[“getresult.exception”],exception_kwargs={})
 ```
 ## 4. Pass variable to function at runtime?
+"getresult.data" fetches the variables passed along with "run" method call.
 ```
 Testft.tasks.add(<function>, “getresult.data.<key1>”,key2 = “getresult.data.<key2>” ,template=<functiontemplate or functiongroup>, ignoreexception=True)
 Testft.run(<key1>=<value1>, <key2>=<value2>)
@@ -112,6 +113,25 @@ deco_template.postfunctions.add(testfunction4, "getresult.003-postfunctions.outp
 
 ##### Gets the output of testfunction4 added in postfunctions and passes it as 1st input to testfunction5 ####
 deco_template.postfunctions.add(testfunction5, "getresult.003-postfunctions.output[1].output")
+```
+## 6. How to run functions in parallel?
+Runs the central tasks in parallel(threads)
+```
+Testft.run(<key1>=<value1>, <key2>=<value2>, parallel=True)
+```
+## 7. How to run functions in specific sequence?
+Runs the central tasks in specified sequence. The functions with the name in the sequence should be added before execution in the template.
+```
+Testft.run(<key1>=<value1>, <key2>=<value2>, sequence=[“test1”,”test3”,”test2”])
+```
+## 8. How to run functions in random sequence?
+Runs all the functions in the central task in a random sequence.
+```
+Testft.run(<key1>=<value1>, <key2>=<value2>, randomize=True)
+```
+If you want to run specific functions only and skip other functions then use sequence keyword.
+```
+Testft.run(<key1>=<value1>, <key2>=<value2>, randomize=True, sequence=[“test1”,”test5”, “test3”])
 ```
 
 
