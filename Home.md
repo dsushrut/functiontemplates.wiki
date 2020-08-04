@@ -101,7 +101,7 @@ Testft.run(<key1>=<value1>, <key2>=<value2>)
 ```
 ## 5. How to access/pass output of one function to other?
 ```
-deco_template= ft.functiontemplate2()
+deco_template= ft.functiontemplate()
 deco_template.prefunctions.add(testfunction1, "getresult.data.x")
 
 ##### Gets the output of testfunction1 added in prefunctions and passes it as 1st input to testfunction3 ####
