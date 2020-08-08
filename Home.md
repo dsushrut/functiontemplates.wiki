@@ -2,7 +2,7 @@ Welcome to the functiontemplates wiki!
 
 Function Templates provides you with 2 constructs to organize you code in a modular and functional format.
 It can be directly used for use cases where you have to run different functions in a sequence.
-It allows  you to define and change sequence of function execution.
+It allows  you to define and change sequence of function execution. These different functions can lie inside any importable file or module in your project. It provides you a mechanism to share variables to exchange and mantain states between these functions.
 
 # 1. Function Group:
 This is the basic construct. It is also used to derive the more advanced and highly useful functiontemplates construct. Function Group in it's simplest form is a list of functions executed serially within a series of decorator functions. Much like shown in the diagram below.
@@ -95,6 +95,10 @@ Testft.tasks.add(<function>, *args, **kwargs, exceptionhandler=<function>)
 Testft.tasks.add(<function>, *args, **kwargs, exceptionhandler=<function>, exception_args=[“getresult.exception”],exception_kwargs={})
 ```
 ## 4. Pass variable to function at runtime?
+You can set default value for the variables that are to be passed at runtime to the functions inside functiontemplate while defining the functiontemplate as shown below.
+```
+Testft = functiontemplate(key1=value1, key2=value2)
+```
 "getresult.data" fetches the variables passed along with "run" method call.
 ```
 Testft.tasks.add(<function>, “getresult.data.<key1>”,key2 = “getresult.data.<key2>” ,template=<functiontemplate or functiongroup>, ignoreexception=True)
