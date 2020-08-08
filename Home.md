@@ -123,7 +123,7 @@ Runs the central tasks in parallel(threads)
 ```
 Testft.run(<key1>=<value1>, <key2>=<value2>, parallel=True)
 ```
-## 7. How to run functions in specific sequence?
+## 7. How to run selected subset of functions in specific sequence?
 Runs the central tasks in specified sequence. The functions with the name in the sequence should be added before execution in the template.
 ```
 Testft.run(<key1>=<value1>, <key2>=<value2>, sequence=[“test1”,”test3”,”test2”])
