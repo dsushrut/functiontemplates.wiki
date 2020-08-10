@@ -4,7 +4,7 @@ Function Templates provides you with 2 constructs to organize you code in a modu
 It can be directly used for use cases where you have to run different functions in a sequence.
 It allows  you to define and change sequence of function execution. These different functions can lie inside any importable file or module in your project. It provides you a mechanism to share variables to exchange and mantain states between these functions.
 
-You can also use the functiontemplate on set of variables or data just like how we use class encapsulation around data with methods on that data i.e. oops way of approach. Advantage functiontemplates provides over traditional OOPS way is that it is very loose coupled with data. Gives you good things from both the functional and OOPs paradigm.
+You can also use the functiontemplate on set of variables or data just like how we use class encapsulation around data with methods on that data i.e. oops way of approach. Advantage functiontemplates provides over traditional OOPS way is that it is very loosely coupled with data. Gives you good things from both the functional programming paradigm and OOPs programming paradigm.
 
 # 1. Function Group:
 This is the basic construct. It is also used to derive the more advanced and highly useful functiontemplates construct. Function Group in it's simplest form is a list of functions executed serially within a series of decorator functions. Much like shown in the diagram below.
