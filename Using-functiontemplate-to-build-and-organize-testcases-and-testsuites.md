@@ -1,14 +1,21 @@
 
 # Testcases.py
 def testcase1(var1,var2):
+    pass
 
 # validations.py
 def validation1(var1,var2):
+    pass
 
 def verifytraffic():
+    pass
 
 testvalidation1_ft=functiontemplate()
+testvalidation1_ft.postfunctions.add(validation1)
+
 testvalidation2_ft=functiontemplate()
+testvalidation2_ft.postfunctions.add(validation1)
+testvalidation2_ft.postfunctions.add(verifytraffic)
 
 # suite_constants.py
 var1=value1
@@ -35,17 +42,17 @@ randomgroup.add(tc10)
 mytestsuite = testsuitetemplate(planb=False, plana=True)
 mytestsuite.defaultexceptionhandler = techsupportcollector
 
-++ Initialize testsuite
+## // Initialize testsuite
 mytestsuite.prefunctions.add(initsetup)
 mytestsuite.prefunctions.add(configsetup)
 
-++ Adding testcases
+## // Adding testcases
 mytestsuite.add(tc1, template=[{'function':repeat_ft,'kwargs':{'count':5}}], ignoreexception=True)
 mytestsuite.add(parallelgroup, parallel=True) // runs in parallel
 mytestsuite.add(randomgroup, randomize=True) // runs in sequence but random order
 mytestsuite.add(tc2)
 
-++ Move to additional example for mutation of testcase flow
+## // Move to additional example for mutation of testcase flow
 mytestsuite.add(deciderfunction,  plana_data="getresult.data.plana",planb_data="getresult.data.planb")
 mytestsuite.add(tc11, condition="getresult.data.plana")
 mytestsuite.add(tc12, condition="getresult.data.plana")
