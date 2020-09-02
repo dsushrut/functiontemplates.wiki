@@ -27,6 +27,22 @@ Testfg.addecorator(<function>, *args, **kwargs)
 ```
 Testfg.run(**<keyword arguments passed to functiongroup>)
 ```
+It will return a list of output of execution of each function. Each function execution output will be as follows.
+```
+{'endtime’: <epoch timestamp float>,
+            'h_end’: <human readable timestamp>,
+            'h_start': <human readable timestamp>,
+            'hadexception': [{'exception’: <exception object>,
+              'ignoreexception’: <True/False>,
+              'msg’: <exception msg>,
+              'traceback’:<traceback>}],
+            'name’: <functionname>,
+            'output’: <exception msg>,
+            'run_id’: <random run id of the exceition>,
+            'starttime': <epoch timestamp float>,
+            'timetaken’: <float delta time in seconds>}
+```
+'hadexception' will be present only when an exception occurs in the output.
 * Use as decorator
 ```
 @Testfg
