@@ -13,7 +13,7 @@ This is the basic construct. It is also used to derive the more advanced and hig
 
 * Create
 ```
-Testfg = functiongroup()
+Testfg = functiongroup(<**kwargs data that the functions in this group can work on>)
 ```
 * Add functions
 ```
@@ -48,7 +48,6 @@ It will return a list of output of execution of each function. Each function exe
 @Testfg
 Testfg(<decoratedfunction>, **kwargs)
 ```
-
 # 2. Function Template:
 This is a contruct derived from functiongroup. It is basically a functiongroup which has 3 functiongroups acting as central functions, i.e., prefunctions, centraltasks, postfunctions. The Executionof function template happens as mentioned in below diagram
 
