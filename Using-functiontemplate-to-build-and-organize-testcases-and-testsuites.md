@@ -1,12 +1,25 @@
+# setup_testbed.py
+Write your functions that help you setup the testbed and setup any things required for tescases.
+```
+def initsetup():
+    pass
+
+def configsetup():
+    pass
+```
 
 # Testcases.py
-
+Write your functions that do the action or activity to be tested.
 ```
 def testcase1(var1,var2):
     pass
+
+def testcase2():
+    pass
 ```
 # validations.py
-
+Write your functions that validate the states to check system whether things have worked as expected or failed.
+You may choose to raise a exception on failure condition.
 ```
 def validation1(var1,var2):
     pass
@@ -22,23 +35,39 @@ testvalidation2_ft.postfunctions.add(validation1)
 testvalidation2_ft.postfunctions.add(verifytraffic)
 ```
 # suite_constants.py
+Put all the constants that you use in this testsuite.
 ```
 var1=value1
 ```
+
+# setup_cleanup.py
+Write your functions to cleanup the actions that were done as part of testcase or testsetup.
+These functions are run mostly post execution of testcase or whole testsuite.
+```
+def cleanupconfig():
+    pass
+
+def powerofftestbed():
+    pass
+```
+
 # Testsuite.py
+This is the actual testsuite file that will combine all the functions written in above files to form a testsuite
 ```
 import Testcases
 import suite_constants
 import validations
 import testsuitetemplate
 
-## // tc4,tc5,tc7
+## If you want to run few set of functions in parallel.
+## Create a functiongroup as shown below and add these functions in it.
 parallelgroup = functiongroup()
 parallelgroup.add(tc5)
 parallelgroup.add(tc4)
 parallelgroup.add(tc7)
 
-## // tc8,tc9,tc10
+## If you want to run few set of functions in random sequence
+## Create a functiongroup as shown below and add these functions in it.
 randomgroup = functiongroup()
 randomgroup.add(tc8)
 randomgroup.add(tc9, ignoreexception=True, exceptionhandler=eventexcp)
