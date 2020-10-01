@@ -1,5 +1,6 @@
 # setup_testbed.py
-Write your functions that help you setup the testbed and setup any things required for tescases.
+Write your functions that help you setup the testbed and setup things required before testcase executes.
+These functions could be executed before any testcase executes or before a specific testcase.
 ```
 def initsetup():
     pass
