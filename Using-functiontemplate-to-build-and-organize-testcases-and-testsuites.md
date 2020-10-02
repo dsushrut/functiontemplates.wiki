@@ -1,3 +1,14 @@
+This document shows you a sample way to organize your testcode. You may choose to differ from this method and create your own structure suitable for your project. The structure mentioned in this document applies to moderate sized testing project/testsuite. If your project/testsuite is very small, You can use simple single file for your testsuite and put everything in it. If your project/testsuite is bigger then you may choose multiple files and folders and organize your code.
+
+In this example we create one single folder for one testsuite and put following files in that folder. As per your project you may or may not require each of these files. One testsuite file is required. You may also choose your own naming conventions for these files.
+1) setup_testbed.py
+2) testcases.py
+3) validations.py
+4) setup_cleanup.py
+5) testsuite.py
+
+Below we discuss each of these files in more detail.
+
 # setup_testbed.py
 Write your functions that help you setup the testbed and setup things required before testcase executes.
 These functions could be executed before any testcase executes or before a specific testcase.
@@ -22,6 +33,8 @@ def testcase2():
 Write your functions that validate the states to check system whether things have worked as expected or failed.
 You may choose to raise a exception on failure condition.
 ```
+from functiontemplates import functiongroup, functiontemplate
+
 def validation1(var1,var2):
     pass
 
@@ -55,10 +68,12 @@ def powerofftestbed():
 # Testsuite.py
 This is the actual testsuite file that will combine all the functions written in above files to form a testsuite
 ```
-import Testcases
+import testcases
 import suite_constants
 import validations
-import testsuitetemplate
+import setup_tesbed
+import setup_cleanup
+from functiontemplates import functiongroup, functiontemplate
 
 ## If you want to run few set of functions in parallel.
 ## Create a functiongroup as shown below and add these functions in it.
