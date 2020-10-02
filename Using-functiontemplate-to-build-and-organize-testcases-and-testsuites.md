@@ -105,8 +105,10 @@ mytestsuite.postfunctions.add(powerofftestbed)
 ## Shows 3 different ways you can execute the testsuite. You can choose one method to execute it as per your need.
 # This one runs all defined testcases in defined sequence in the file.
 mytestsuite.run()
+
 # This one runs all defined testcases in sequence passed to run function.
 mytestsuite.run(sequence=["tc2","tc1"])
+
 # This one runs testcases based on the passed variables to the run functions.
 # If plana is true then functions with plana condition are executed otherwise they are skipped.
 # If planb is true then functions with planb condition are executed otherwise they are skipped.
