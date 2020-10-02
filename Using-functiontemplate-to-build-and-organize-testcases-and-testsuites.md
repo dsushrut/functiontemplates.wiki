@@ -75,22 +75,8 @@ import setup_tesbed
 import setup_cleanup
 from functiontemplates import functiongroup, functiontemplate
 
-## If you want to run few set of functions in parallel.
-## Create a functiongroup as shown below and add these functions in it.
-parallelgroup = functiongroup()
-parallelgroup.add(tc5)
-parallelgroup.add(tc4)
-parallelgroup.add(tc7)
-
-## If you want to run few set of functions in random sequence
-## Create a functiongroup as shown below and add these functions in it.
-randomgroup = functiongroup()
-randomgroup.add(tc8)
-randomgroup.add(tc9, ignoreexception=True, exceptionhandler=eventexcp)
-randomgroup.add(tc10)
-
+## Create testsuite and pass variables to initialize them which will be used in the testsuite. 
 mytestsuite = functiontemplate(planb=False, plana=True)
-mytestsuite.defaultexceptionhandler = techsupportcollector
 
 ## // Initialize testsuite
 mytestsuite.prefunctions.add(initsetup)
@@ -98,9 +84,27 @@ mytestsuite.prefunctions.add(configsetup)
 
 ## // Adding testcases
 mytestsuite.tasks.add(tc1, template=[{'function':repeat_ft,'kwargs':{'count':5}}], ignoreexception=True)
-mytestsuite.tasks.add(parallelgroup, parallel=True) // runs in parallel
-mytestsuite.tasks.add(randomgroup, randomize=True) // runs in sequence but random order
 mytestsuite.tasks.add(tc2)
+
+
+## If you want to run few set of functions in parallel.
+## Create a functiongroup as shown below and add these functions in it.
+## Add the parallel functiongroup with 'parallel=True' to the testsuite
+parallelgroup = functiongroup()
+parallelgroup.add(tc5)
+parallelgroup.add(tc4)
+parallelgroup.add(tc7)
+mytestsuite.tasks.add(parallelgroup, parallel=True) // runs in parallel
+
+## If you want to run few set of functions in random sequence
+## Create a functiongroup as shown below and add these functions in it.
+## Add the random functiongroup with 'randomize=True' to the testsuite
+randomgroup = functiongroup()
+randomgroup.add(tc8)
+randomgroup.add(tc9, ignoreexception=True, exceptionhandler=eventexcp)
+randomgroup.add(tc10)
+mytestsuite.tasks.add(randomgroup, randomize=True) // runs in sequence but random order
+
 
 ## // Move to additional example for mutation of testcase flow
 mytestsuite.tasks.add(deciderfunction,  plana_data="getresult.data.plana",planb_data="getresult.data.planb")
@@ -116,6 +120,10 @@ mytestsuite.tasks.add(tc23, condition="getresult.data.planb")
 ## // cleanup
 mytestsuite.postfunctions.add(cleanupconfig)
 mytestsuite.postfunctions.add(powerofftestbed)
+
+## You can add a default exception handler
+mytestsuite.defaultexceptionhandler = techsupportcollector
+
 
 ## Shows 3 different ways you can execute the testsuite. You can choose one method to execute it as per your need.
 # This one runs all defined testcases in defined sequence in the file.
