@@ -9,7 +9,7 @@ You can also use the functiontemplate on set of variables or data just like how 
 
 # Installation
 You can use this by simply downloading functiontemplates.py and copying it in your PYTHONPATH location.
-Usually site-packages is the location is part of PYTHONPATH where you can just put this file and start using.
+Usually site-packages is part of PYTHONPATH locations. So you can just put this file in site-packages and start using.
 
 # Quick Start Guide
 
