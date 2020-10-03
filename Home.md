@@ -5,7 +5,7 @@ Function Templates provides you with 2 constructs to organize you code in a modu
 It can be directly used for use cases where you have to run different functions in a sequence and it is not restricted to only this application.
 It allows  you to define and change sequence of function execution. These different functions can lie inside any importable file or module in your project. It provides you a mechanism to share variables to exchange and mantain states between these functions.
 
-You can also use the functiontemplate on set of variables or data just like how we use class encapsulation around data with methods on that data i.e. oops way of approach. Advantage functiontemplates provides over traditional OOPS way is that it is very loosely coupled with data. Gives you best of both worlds i.e., functional programming and OOPs programming.
+You can also use the functiontemplate on set of variables or data just like how we use class encapsulation around data with methods that operate on that data i.e. oops way of approach. Advantage functiontemplates provides over traditional OOPS way is that it is very loosely coupled with data. Gives you best of both worlds i.e., functional programming and OOPs programming.
 
 # Installation
 You can use this by simply downloading functiontemplates.py and copying it in your PYTHONPATH location.
