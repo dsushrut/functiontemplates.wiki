@@ -93,7 +93,7 @@ Testft(<decoratedfunction>, **kwargs)
 ```
 
 ***
-
+# How To's
 ## 1. How to ignore exception?
 Default ignoreexception is False
 ```
