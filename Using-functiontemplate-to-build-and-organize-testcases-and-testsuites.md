@@ -13,11 +13,25 @@ Below we discuss each of these files in more detail.
 Write your functions that help you setup the testbed and setup things required before testcase executes.
 These functions could be executed before any testcase executes or before a specific testcase.
 ```
+from functiontemplates import functiongroup, functiontemplate
+
 def initsetup():
     pass
 
 def configsetup():
     pass
+
+def testcase_init_1():
+    pass
+
+def testcase_init_2():
+    pass
+
+init_ft1 = functiontemplate()
+init_ft1.prefunctions.add(testcase_init_1)
+
+init_ft2 = functiontemplate()
+init_ft2.prefunctions.add(testcase_init_2)
 ```
 
 # Testcases.py
@@ -63,6 +77,18 @@ def cleanupconfig():
 
 def powerofftestbed():
     pass
+
+def cleanup_type1():
+    pass
+
+def cleanup_type2():
+    pass
+
+cleanup_ft1 = functiontemplate()
+cleanup_ft1.prefunctions.add(cleanup_type1)
+
+cleanup_ft1 = functiontemplate()
+cleanup_ft1.prefunctions.add(cleanup_type2)
 ```
 
 # Testsuite.py
