@@ -1,6 +1,14 @@
 Welcome to the functiontemplates wiki!
 
 # Introduction
+
+## Why functiontemplates?
+* Helps you connect and organize your code whether you are starting from scratch or your code is already written.
+* Helps you write code in fully modular and loosely coupled format.
+* Helps you debug the code by isolating problems at the granular function level.
+* In same context of debugging, it can give you full control and visibility of the code path and data flow.
+* Helps you collect important statistics at function level which can be used to make improvements in your code for performance and scalability.
+
 Function Templates provides you with 2 constructs to organize you code in a modular and functional format.
 It can be directly used for use cases where you have to run different functions in a sequence and it is not restricted to only this application.
 It allows  you to define and change sequence of function execution. These different functions can lie inside any importable file or module in your project. It provides you a mechanism to share variables to exchange and mantain states between these functions.
