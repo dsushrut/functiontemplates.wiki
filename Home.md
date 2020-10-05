@@ -57,12 +57,20 @@ It will return a list of output of execution of each function. Each function exe
               'msg’: <exception msg>,
               'traceback’:<traceback>}],
             'name’: <functionname>,
-            'output’: <exception msg>,
-            'run_id’: <random run id of the exceition>,
+            'output’: <Output of the function or exception msg if exception occurs>,
+            'run_id’: <random run id of the execution>,
             'starttime': <epoch timestamp float>,
             'timetaken’: <float delta time in seconds>}
 ```
-'hadexception' will be present only when an exception occurs in the output.
+** 'hadexception':
+It will be present in the output only when an exception occurs. It will capture the exception and details about the exception including the stacktrace. You can specify when you add a function to functiontemplate/functiongroup whether you want to ignore the exception or not. If you do not ignore the exception then current execution will be halted with the exception that occured. If you ignore the exception then after capturing exception details, execution will continue from next function in the sequence.
+
+** 'run_id':
+It will assign a random number to each execution of each function. This random number will be logged in the logging file at start and end of the function. This can help you identify the section of log associated with each function in the log file.
+
+** You can also note that it will record start time and end time in both epoch timestamp format and a human readable format. This can help you optimize your application by speeding up the function that are slowing you down.
+
+
 * Use as decorator
 ```
 @Testfg
