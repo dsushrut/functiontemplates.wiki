@@ -162,7 +162,7 @@ mytestsuite.tasks.add(tc23, condition="getresult.data.planb")
 
 ```
 
-cleanup
+Cleanup. These functions runs after all teh testcases are done.
 ```
 mytestsuite.postfunctions.add(cleanupconfig)
 mytestsuite.postfunctions.add(powerofftestbed)
