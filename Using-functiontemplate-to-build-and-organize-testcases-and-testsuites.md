@@ -126,7 +126,8 @@ add testcase with a testcase initialize function that runs before and validation
 mytestsuite.tasks.add(tc3, template=[init_ft2,testvalidation2_ft,cleanup_ft2], ignoreexception=True)
 ```
 add testcase which repeats it for 5 times
-```mytestsuite.tasks.add(tc4, template=[{'function':repeat_ft,'kwargs':{'count':5}}], ignoreexception=True)
+```
+mytestsuite.tasks.add(tc4, template=[{'function':repeat_ft,'kwargs':{'count':5}}], ignoreexception=True)
 ```
 #### If you want to run few set of functions in parallel.
 Create a functiongroup as shown below and add these functions in it.
