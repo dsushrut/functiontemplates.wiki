@@ -113,7 +113,7 @@ mytestsuite.prefunctions.add(configsetup)
 mytestsuite.tasks.add(tc1)
 ## add testcase with a testcase initialize function that runs before and cleanup function runs after
 mytestsuite.tasks.add(tc2, template=[init_ft1,cleanup_ft1], ignoreexception=True)
-## add testcase with a testcase initialize function that runs before and validation and cleanup function runs after.
+## add testcase with a testcase initialize function that runs before and validation + cleanup functions runs after.
 mytestsuite.tasks.add(tc3, template=[init_ft2,testvalidation2_ft,cleanup_ft2], ignoreexception=True)
 ## add testcase which repeats it for 5 times
 mytestsuite.tasks.add(tc4, template=[{'function':repeat_ft,'kwargs':{'count':5}}], ignoreexception=True)
