@@ -93,7 +93,8 @@ cleanup_ft1.prefunctions.add(cleanup_type2)
 ```
 
 # Testsuite.py
-This is the actual testsuite file that will combine all the functions written in above files to form a testsuite
+This is the actual testsuite file that will combine all the functions written in above files to form a testsuite.
+Start with importing required modules
 ```
 import testcases
 import suite_constants
@@ -101,43 +102,55 @@ import validations
 import setup_tesbed
 import setup_cleanup
 from functiontemplates import functiongroup, functiontemplate
+```
 
-## Create testsuite and pass variables to initialize them which will be used in the testsuite. 
+Create testsuite and pass variables to initialize them which will be used in the testsuite. 
+```
 mytestsuite = functiontemplate(planb=False, plana=True)
-
-## // Initialize testsuite
+```
+Initialize testsuite
+```
 mytestsuite.prefunctions.add(initsetup)
 mytestsuite.prefunctions.add(configsetup)
-
-## // Adding testcases
+```
+Adding testcases refer link [add](https://github.com/dsushrut/functiontemplates/wiki#add-functions-1)
+```
 mytestsuite.tasks.add(tc1)
-## add testcase with a testcase initialize function that runs before and cleanup function runs after
+```
+add testcase with a testcase initialize function that runs before and cleanup function runs after
+```
 mytestsuite.tasks.add(tc2, template=[init_ft1,cleanup_ft1], ignoreexception=True)
-## add testcase with a testcase initialize function that runs before and validation + cleanup functions runs after.
+```
+add testcase with a testcase initialize function that runs before and validation + cleanup functions runs after.
+```
 mytestsuite.tasks.add(tc3, template=[init_ft2,testvalidation2_ft,cleanup_ft2], ignoreexception=True)
-## add testcase which repeats it for 5 times
-mytestsuite.tasks.add(tc4, template=[{'function':repeat_ft,'kwargs':{'count':5}}], ignoreexception=True)
-
-## If you want to run few set of functions in parallel.
-## Create a functiongroup as shown below and add these functions in it.
-## Add the parallel functiongroup with 'parallel=True' to the testsuite
+```
+add testcase which repeats it for 5 times
+```mytestsuite.tasks.add(tc4, template=[{'function':repeat_ft,'kwargs':{'count':5}}], ignoreexception=True)
+```
+#### If you want to run few set of functions in parallel.
+Create a functiongroup as shown below and add these functions in it.
+Add the parallel functiongroup with 'parallel=True' to the testsuite
+```
 parallelgroup = functiongroup()
 parallelgroup.add(tc5)
 parallelgroup.add(tc4)
 parallelgroup.add(tc7)
 mytestsuite.tasks.add(parallelgroup, parallel=True) // runs in parallel
-
-## If you want to run few set of functions in random sequence
-## Create a functiongroup as shown below and add these functions in it.
-## Add the random functiongroup with 'randomize=True' to the testsuite
+```
+#### If you want to run few set of functions in random sequence
+Create a functiongroup as shown below and add these functions in it.
+Add the random functiongroup with 'randomize=True' to the testsuite
+```
 randomgroup = functiongroup()
 randomgroup.add(tc8)
 randomgroup.add(tc9, ignoreexception=True, exceptionhandler=eventexcp)
 randomgroup.add(tc10)
 mytestsuite.tasks.add(randomgroup, randomize=True) // runs in sequence but random order
+```
 
-
-## // Move to additional example for mutation of testcase flow
+Modify testcase flow dynamically
+```
 mytestsuite.tasks.add(deciderfunction,  plana_data="getresult.data.plana",planb_data="getresult.data.planb")
 mytestsuite.tasks.add(tc11, condition="getresult.data.plana")
 mytestsuite.tasks.add(tc12, condition="getresult.data.plana")
@@ -147,25 +160,32 @@ mytestsuite.tasks.add(tc21, condition="getresult.data.planb")
 mytestsuite.tasks.add(tc22, condition="getresult.data.planb")
 mytestsuite.tasks.add(tc23, condition="getresult.data.planb")
 
+```
 
-## // cleanup
+cleanup
+```
 mytestsuite.postfunctions.add(cleanupconfig)
 mytestsuite.postfunctions.add(powerofftestbed)
+```
 
-## You can add a default exception handler
+You can add a default exception handler
+```
 mytestsuite.defaultexceptionhandler = techsupportcollector
+```
 
-
-## Shows 3 different ways you can execute the testsuite. You can choose one method to execute it as per your need.
-# This one runs all defined testcases in defined sequence in the file.
+#### Shows 3 different ways you can execute the testsuite. You can choose one method to execute it as per your need.
+This one runs all defined testcases in defined sequence in the file.
+```
 mytestsuite.run()
-
-# This one runs all defined testcases in sequence passed to run function.
+```
+This one runs all defined testcases in sequence passed to run function.
+```
 mytestsuite.run(sequence=["tc2","tc1"])
-
-# This one runs testcases based on the passed variables to the run functions.
-# If plana is true then functions with plana condition are executed otherwise they are skipped.
-# If planb is true then functions with planb condition are executed otherwise they are skipped.
+```
+This one runs testcases based on the passed variables to the run functions.
+If plana is true then functions with plana condition are executed otherwise they are skipped.
+If planb is true then functions with planb condition are executed otherwise they are skipped.
+```
 mytestsuite.run(plana=False,planb=True)
 
 ```
