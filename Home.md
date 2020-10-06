@@ -31,19 +31,19 @@ This is the basic construct. It is also used to derive the more advanced and hig
 
 [[images/functiongroups.png]]
 
-* Create
+* ### Create
 ```
 Testfg = functiongroup(<**kwargs data that the functions in this group can work on>)
 ```
-* Add functions
+* ### Add functions
 ```
 Testfg.add(<function>, *args, **kwargs, template=<functiontemplate or functiongroup>)
 ```
-* Add decorators
+* ### Add decorators
 ```
 Testfg.addecorator(<function>, *args, **kwargs)
 ```
-* Execute
+* ### Execute
 ```
 Testfg.run(**<keyword arguments passed to functiongroup>)
 ```
@@ -71,7 +71,7 @@ It will assign a random number to each execution of each function. This random n
 ** You can also note that it will record start time and end time in both epoch timestamp format and a human readable format. This can help you optimize your application by speeding up the function that are slowing you down.
 
 
-* Use as decorator
+* ### Use as decorator
 ```
 @Testfg
 Testfg(<decoratedfunction>, **kwargs)
@@ -81,28 +81,28 @@ This is a contruct derived from functiongroup. It is basically a functiongroup w
 
 [[images/functiontemplate.png]]
 
-* Create
+* ### Create
 ```
 Testft = functiontemplate()
 ```
-* Add functions
+* ### Add functions
 ```
 Testft.prefunctions.add(<function>, *args, **kwargs, template=<functiontemplate or functiongroup>)
 Testft.tasks.add(<function>, *args, **kwargs, template=<functiontemplate or functiongroup>)
 Testft.postfunctions.add(<function>, *args, **kwargs, template=<functiontemplate or functiongroup>)
 ```
-* Add decorators
+* ### Add decorators
 ```
 Testft.addecorator(<function>, *args, **kwargs)
 Testft.prefunctions.addecorator(<function>, *args, **kwargs)
 Testft.tasks.addecorator(<function>, *args, **kwargs)
 Testft.postfunctions.addecorator(<function>, *args, **kwargs)
 ```
-* Execute
+* ### Execute
 ```
 Testft.run(**<keyword arguments passed to functiongroup>)
 ```
-* Use as decorator
+* ### Use as decorator
 ```
 @Testft
 Testft(<decoratedfunction>, **kwargs)
