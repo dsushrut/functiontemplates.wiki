@@ -3,6 +3,7 @@ Welcome to the functiontemplates wiki!
 # Introduction
 
 ## Why functiontemplates?
+* Helps you write highly reusable code.
 * Helps you connect and organize your code whether you are starting from scratch or your code is already written.
 * Helps you write code in fully modular and loosely coupled format.
 * Helps you debug the code by isolating problems at the granular function level.
