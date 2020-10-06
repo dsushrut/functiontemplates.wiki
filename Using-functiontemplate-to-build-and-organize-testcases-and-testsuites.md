@@ -108,7 +108,7 @@ Create testsuite and pass variables to initialize them which will be used in the
 ```
 mytestsuite = functiontemplate(planb=False, plana=True)
 ```
-Initialize testsuite
+Initialize testsuite. Theses functions will be executed before any testcase executes.
 ```
 mytestsuite.prefunctions.add(initsetup)
 mytestsuite.prefunctions.add(configsetup)
