@@ -34,20 +34,28 @@ This is the basic construct. It is also used to derive the more advanced and hig
 
 * ### Create
 ```
-Testfg = functiongroup(<**kwargs data that the functions in this group can work on>)
+Testfg = functiongroup(**kwargs)
 ```
+kwargs - Initialization of data that the functions in this group can work on
+
 * ### Add functions
 ```
 Testfg.add(<function>, *args, **kwargs, template=<functiontemplate or functiongroup>)
 ```
+*args, **kwargs - Arguments and key-value arguments passed to the function when it is executed.
+
+template - one or more functiontemplate or functiongroup or any decorator that will decorate the actual <function> when it is executed. 
 * ### Add decorators
 ```
 Testfg.addecorator(<function>, *args, **kwargs)
 ```
+*args, **kwargs - Arguments and key-value arguments passed to the decorator function when it is executed.
 * ### Execute
 ```
-Testfg.run(**<keyword arguments passed to functiongroup>)
+Testfg.run(**kwargs)
 ```
+kwargs - data that functions can use when executing. This will update the data that was initialized when the functiongroup was created at runtime. This keyword args can also have some attributes that will be consumed by functiongroup itself. You can find these keywords in howtos, i.e."parallel","random" 
+
 It will return a list of output of execution of each function. Each function execution output will be as follows.
 ```
 {'endtime’: <epoch timestamp float>,
@@ -77,6 +85,7 @@ It will assign a random number to each execution of each function. This random n
 @Testfg
 Testfg(<decoratedfunction>, **kwargs)
 ```
+kwargs - data that functions can use when executing. This will update the data that was initialized when the functiongroup was created at runtime.
 ## 2. Function Template:
 This is a contruct derived from functiongroup. It is basically a functiongroup which has 3 functiongroups acting as central functions, i.e., prefunctions, centraltasks, postfunctions. The Executionof function template happens as mentioned in below diagram
 
@@ -84,14 +93,18 @@ This is a contruct derived from functiongroup. It is basically a functiongroup w
 
 * ### Create
 ```
-Testft = functiontemplate()
+Testft = functiontemplate(**kwargs)
 ```
+kwargs - Initialization of data that the functions in this group can work on
 * ### Add functions
 ```
 Testft.prefunctions.add(<function>, *args, **kwargs, template=<functiontemplate or functiongroup>)
 Testft.tasks.add(<function>, *args, **kwargs, template=<functiontemplate or functiongroup>)
 Testft.postfunctions.add(<function>, *args, **kwargs, template=<functiontemplate or functiongroup>)
 ```
+*args, **kwargs - Arguments and key-value arguments passed to the function when it is executed.
+
+template - one or more functiontemplate or functiongroup or any decorator that will decorate the actual function when it is executed. 
 * ### Add decorators
 ```
 Testft.addecorator(<function>, *args, **kwargs)
@@ -99,16 +112,19 @@ Testft.prefunctions.addecorator(<function>, *args, **kwargs)
 Testft.tasks.addecorator(<function>, *args, **kwargs)
 Testft.postfunctions.addecorator(<function>, *args, **kwargs)
 ```
+*args, **kwargs - Arguments and key-value arguments passed to the decorator function when it is executed.
 * ### Execute
 ```
 Testft.run(**<keyword arguments passed to functiongroup>)
 ```
+kwargs - data that functions can use when executing. This will update the data that was initialized when the functiongroup was created at runtime. This keyword args can also have some attributes that will be consumed by functiongroup itself. You can find these keywords in howtos, i.e."parallel","random"
+
 * ### Use as decorator
 ```
 @Testft
 Testft(<decoratedfunction>, **kwargs)
 ```
-
+kwargs - data that functions can use when executing. This will update the data that was initialized when the functiongroup was created at runtime.
 ***
 # How To's
 ## 1. How to ignore exception?
