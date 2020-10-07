@@ -44,7 +44,7 @@ Testfg.add(<function>, *args, **kwargs, template=<functiontemplate or functiongr
 ```
 *args, **kwargs - Arguments and key-value arguments passed to the function when it is executed.
 
-template - one or more functiontemplate or functiongroup or any decorator that will decorate the actual <function> when it is executed. 
+template - one or more functiontemplate or functiongroup or any decorator that will decorate the actual function when it is executed. 
 * ### Add decorators
 ```
 Testfg.addecorator(<function>, *args, **kwargs)
