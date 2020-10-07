@@ -54,7 +54,7 @@ Testfg.addecorator(<function>, *args, **kwargs)
 ```
 Testfg.run(**kwargs)
 ```
-kwargs - data that functions can use when executing. This will update the data that was initialized when the functiongroup was created at runtime. This keyword args can also have some attributes that will be consumed by functiongroup itself. You can find these keywords in howtos, i.e."parallel","random" 
+kwargs - data that functions can use when executing. This will update the data that was initialized when the functiongroup was created at runtime. This keyword args can also have some attributes that will be consumed by functiongroup itself. You can find these keywords in howtos, i.e."parallel","randomize" 
 
 It will return a list of output of execution of each function. Each function execution output will be as follows.
 ```
