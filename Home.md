@@ -105,6 +105,8 @@ Testft.postfunctions.add(<function>, *args, **kwargs, template=<functiontemplate
 *args, **kwargs - Arguments and key-value arguments passed to the function when it is executed.
 
 template - one or more functiontemplate or functiongroup or any decorator that will decorate the actual function when it is executed. 
+
+Note: Functions in prefunctions run before functions in tasks and functions in postfunctions run after functions in tasks.
 * ### Add decorators
 ```
 Testft.addecorator(<function>, *args, **kwargs)
