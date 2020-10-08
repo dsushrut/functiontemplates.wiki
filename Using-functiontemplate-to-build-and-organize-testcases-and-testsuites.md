@@ -26,7 +26,9 @@ def testcase_init_1():
 
 def testcase_init_2():
     pass
-
+```
+Create functiontemplate objects for testcase initialization or preparation before testcase, that could be reused with multiple testcases. Functions in prefunctions will run before testcase functions.
+```
 init_ft1 = functiontemplate()
 init_ft1.prefunctions.add(testcase_init_1)
 
@@ -55,11 +57,16 @@ def validation1(var1,var2):
 
 def verifytraffic():
     pass
-
+```
+Create functiontemplate objects for validations that could be reused with multiple testcases. Functions in postfunctions will run after testcase functions.
+```
 testvalidation1_ft=functiontemplate()
 testvalidation1_ft.postfunctions.add(validation1)
-
+```
+Create functiontemplate objects for validations that could be reused with multiple testcases.Please note that in below example i am using both prefunctions and postfunctions. Functions in prefunctions will run before testcase functions. Functions in postfunctions will run after testcase functions.
+```
 testvalidation2_ft=functiontemplate()
+testvalidation2_ft.prefunctions.add(verifytraffic)
 testvalidation2_ft.postfunctions.add(validation1)
 testvalidation2_ft.postfunctions.add(verifytraffic)
 ```
@@ -84,12 +91,14 @@ def cleanup_type1():
 
 def cleanup_type2():
     pass
+```
+Create functiontemplate objects for cleanup after testcase that could be reused with multiple testcases. Functions in postfunctions will run after testcase function.
+```
+cleanup_ft1 = functiontemplate()
+cleanup_ft1.postfunctions.add(cleanup_type1)
 
 cleanup_ft1 = functiontemplate()
-cleanup_ft1.prefunctions.add(cleanup_type1)
-
-cleanup_ft1 = functiontemplate()
-cleanup_ft1.prefunctions.add(cleanup_type2)
+cleanup_ft1.postfunctions.add(cleanup_type2)
 ```
 
 # Testsuite.py
@@ -163,7 +172,7 @@ mytestsuite.tasks.add(tc23, condition="getresult.data.planb")
 
 ```
 
-Cleanup. These functions runs after all teh testcases are done.
+Cleanup. These functions runs after all the testcases are done.
 ```
 mytestsuite.postfunctions.add(cleanupconfig)
 mytestsuite.postfunctions.add(powerofftestbed)
