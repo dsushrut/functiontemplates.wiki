@@ -131,6 +131,7 @@ mytestsuite.prefunctions.add(initsetup)
 mytestsuite.prefunctions.add(configsetup)
 ```
 Adding testcases refer link [add](https://github.com/dsushrut/functiontemplates/wiki#add-functions-1)
+Your Testcases should ideally go into tasks of your testsuite.
 ```
 mytestsuite.tasks.add(tc1)
 ```
