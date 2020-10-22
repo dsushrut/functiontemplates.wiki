@@ -104,7 +104,7 @@ Testft.postfunctions.add(<function>, *args, **kwargs, template=<functiontemplate
 ```
 *args, **kwargs - Arguments and key-value arguments passed to the function when it is executed.
 
-template - one or more functiontemplate or functiongroup or any decorator that will decorate the actual function when it is executed. 
+template - one or more functiontemplate or functiongroup or any decorator that will decorate the actual function when it is executed. Default is None.
 
 Note: Functions in prefunctions run before functions in tasks and functions in postfunctions run after functions in tasks.
 * ### Add decorators
@@ -117,7 +117,7 @@ Testft.postfunctions.addecorator(<function>, *args, **kwargs)
 *args, **kwargs - Arguments and key-value arguments passed to the decorator function when it is executed.
 * ### Execute
 ```
-Testft.run(**<keyword arguments passed to functiongroup>)
+Testft.run(**<keyword arguments to initialize the variables that will be used in functiontemplate>)
 ```
 kwargs - data that functions can use when executing. This will update the data that was initialized when the functiongroup was created at runtime. This keyword args can also have some attributes that will be consumed by functiongroup itself. You can find these keywords in howtos, i.e."parallel","random"
 
