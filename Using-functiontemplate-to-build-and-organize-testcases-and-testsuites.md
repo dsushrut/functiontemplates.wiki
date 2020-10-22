@@ -6,6 +6,8 @@ Helps you create your own framework for testing.
 * Helps you write code in fully modular and loosely coupled format.
 * Helps you debug the code by isolating problems at the granular function level.
 
+***
+
 This document shows you a sample way to organize your testcode. You may choose to differ from this method and create your own structure suitable for your project. Nevertheless, studying this structure can help you understand how to use functiontemplate and functiongroup. The structure mentioned in this document applies to moderate sized testing project/testsuite. If your project/testsuite is very small, You can use simple single file for your testsuite and put everything in it. If your project/testsuite is bigger then you may choose multiple files and multiple folders and organize your code. This example uses functiontemplate and functiongroup construct. More details about functiontemplate and functiongroup can be found at [https://github.com/dsushrut/functiontemplates/wiki](https://github.com/dsushrut/functiontemplates/wiki)
 
 In this example we create one single folder for one testsuite and put following files in that folder. As per your project you may or may not require each of these files. Only mandatory file is testsuite file. You may choose your own naming conventions for all of these files.
@@ -121,17 +123,21 @@ import setup_cleanup
 from functiontemplates import functiongroup, functiontemplate
 ```
 
-Create testsuite and pass variables to initialize them which will be used in the testsuite. 
+#### Create testsuite object 
+You can initialize variables and objects which will be used in the testsuite by just passing them to the functiontemplate constructor. 
 ```
 mytestsuite = functiontemplate(planb=False, plana=True)
 ```
-Initialize testsuite. Theses functions will be executed before any testcase executes.
+#### Testbed or testsuite prepartion/initialization.
+Theses functions will be executed before any testcase executes.
+These should be added to the prefunctions of your testsuite.
 ```
 mytestsuite.prefunctions.add(initsetup)
 mytestsuite.prefunctions.add(configsetup)
 ```
-Adding testcases refer link [add](https://github.com/dsushrut/functiontemplates/wiki#add-functions-1)
-Your Testcases should ideally go into tasks of your testsuite.
+#### Adding testcases refer link [add](https://github.com/dsushrut/functiontemplates/wiki#add-functions-1)
+
+Your Testcases should be added to the tasks of your testsuite.
 ```
 mytestsuite.tasks.add(tc1)
 ```
@@ -181,7 +187,9 @@ mytestsuite.tasks.add(tc23, condition="getresult.data.planb")
 
 ```
 
-Cleanup. These functions runs after all the testcases are done.
+#### Cleanup.
+These functions runs after all the testcases are done.
+Thease should be added to the postfunctions of your testsuite
 ```
 mytestsuite.postfunctions.add(cleanupconfig)
 mytestsuite.postfunctions.add(powerofftestbed)
@@ -192,16 +200,18 @@ You can add a default exception handler
 mytestsuite.defaultexceptionhandler = techsupportcollector
 ```
 
-#### Shows 3 different ways you can execute the testsuite. You can choose one method to execute it as per your need.
-This one runs all defined testcases in defined sequence in the file.
+#### Finally execute your testsuite.
+Shows 3 different ways you can execute the testsuite. 
+You can choose one method to execute it as per your need.
+1) This one runs all defined testcases in defined sequence in the file.
 ```
 mytestsuite.run()
 ```
-This one runs all defined testcases in sequence passed to run function.
+2) This one runs all defined testcases in sequence passed to run function.
 ```
 mytestsuite.run(sequence=["tc2","tc1"])
 ```
-This one runs testcases based on the passed variables to the run functions.
+3) This one runs testcases based on the passed variables to the run functions.
 If plana is true then functions with plana condition are executed otherwise they are skipped.
 If planb is true then functions with planb condition are executed otherwise they are skipped.
 ```
