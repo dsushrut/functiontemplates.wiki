@@ -1,3 +1,11 @@
+### Why you should use functiontemplate to arrange your testsuites?
+
+Helps you create your own framework for testing.
+* Helps you write highly reusable testcase/verification/preparation code.
+* Helps you connect and organize testcase/verification/preparation code whether you are starting from scratch or your code is already written.
+* Helps you write code in fully modular and loosely coupled format.
+* Helps you debug the code by isolating problems at the granular function level.
+
 This document shows you a sample way to organize your testcode. You may choose to differ from this method and create your own structure suitable for your project. Nevertheless, studying this structure can help you understand how to use functiontemplate and functiongroup. The structure mentioned in this document applies to moderate sized testing project/testsuite. If your project/testsuite is very small, You can use simple single file for your testsuite and put everything in it. If your project/testsuite is bigger then you may choose multiple files and multiple folders and organize your code. This example uses functiontemplate and functiongroup construct. More details about functiontemplate and functiongroup can be found at [https://github.com/dsushrut/functiontemplates/wiki](https://github.com/dsushrut/functiontemplates/wiki)
 
 In this example we create one single folder for one testsuite and put following files in that folder. As per your project you may or may not require each of these files. Only mandatory file is testsuite file. You may choose your own naming conventions for all of these files.
