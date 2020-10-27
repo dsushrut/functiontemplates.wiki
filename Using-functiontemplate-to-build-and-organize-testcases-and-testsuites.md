@@ -176,7 +176,7 @@ mytestsuite.tasks.add(randomgroup, randomize=True) // runs in sequence but rando
 
 Modify testcase flow dynamically
 ```
-mytestsuite.tasks.add(deciderfunction,  plana_data="getresult.data.plana",planb_data="getresult.data.planb")
+mytestsuite.prefunctions.add(deciderfunction,  plana_data="getresult.data.plana",planb_data="getresult.data.planb")
 mytestsuite.tasks.add(tc11, condition="getresult.data.plana")
 mytestsuite.tasks.add(tc12, condition="getresult.data.plana")
 mytestsuite.tasks.add(tc13, condition="getresult.data.plana")
