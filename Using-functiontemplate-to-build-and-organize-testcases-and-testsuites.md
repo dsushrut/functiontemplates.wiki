@@ -174,7 +174,7 @@ randomgroup.add(tc10)
 mytestsuite.tasks.add(randomgroup, randomize=True) // runs in sequence but random order
 ```
 
-Modify testcase flow dynamically
+#### Modify testcase flow dynamically
 ```
 def deciderfunction(state):
     if xyzcrashes():
@@ -186,7 +186,7 @@ mytestsuite.tasks.add(tc11, condition="this.state.plana")
 mytestsuite.tasks.add(tc21, condition="this.state.planb")
 
 ```
-Pass variables
+#### Pass variables along with testcase flow modification
 ```
 def deciderfunction(state):
     if xyzcrashes():
