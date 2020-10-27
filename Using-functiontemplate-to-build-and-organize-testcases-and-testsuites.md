@@ -176,14 +176,32 @@ mytestsuite.tasks.add(randomgroup, randomize=True) // runs in sequence but rando
 
 Modify testcase flow dynamically
 ```
-mytestsuite.prefunctions.add(deciderfunction,  plana_data="getresult.data.plana",planb_data="getresult.data.planb")
-mytestsuite.tasks.add(tc11, condition="getresult.data.plana")
-mytestsuite.tasks.add(tc12, condition="getresult.data.plana")
-mytestsuite.tasks.add(tc13, condition="getresult.data.plana")
+def deciderfunction(state):
+    if xyzcrashes():
+        state.plana=True
+    else:
+        state.planb=True
+mytestsuite.prefunctions.add(deciderfunction,  state="this.state")
+mytestsuite.tasks.add(tc11, condition="this.state.plana")
+mytestsuite.tasks.add(tc21, condition="this.state.planb")
 
-mytestsuite.tasks.add(tc21, condition="getresult.data.planb")
-mytestsuite.tasks.add(tc22, condition="getresult.data.planb")
-mytestsuite.tasks.add(tc23, condition="getresult.data.planb")
+```
+Pass variables
+```
+def deciderfunction(state):
+    if xyzcrashes():
+        state.plana=True
+        state.tc11_data=55
+    else:
+        state.planb=True
+        state.tc21_data=77
+def tc11(data):
+    print("tc11 = " + data)
+def tc21(data):
+    print("tc21 = " + data)
+mytestsuite.prefunctions.add(deciderfunction,  state="this.state")
+mytestsuite.tasks.add(tc11,"this.state.tc11_data", condition="this.state.plana")
+mytestsuite.tasks.add(tc21,"this.state.tc21_data", condition="this.state.planb")
 
 ```
 
